@@ -1,0 +1,47 @@
+<mvc:View
+  controllerName="canal.zedicioncomunicados.controller.View1"
+  xmlns:mvc="sap.ui.core.mvc"
+  displayBlock="true"
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout">
+
+  <!-- Página sin header estándar; usamos subHeader como en tu app -->
+  <Page id="page" showHeader="true">
+
+    <customHeader>
+      <Toolbar design="Transparent" class="sapUiSmallMarginBegin sapUiSmallMarginTop">
+        <HBox alignItems="Center" >
+          <Label text="Tipo comunicado:" design="Bold" class="sapUiTinyMarginEnd"/>
+          <Text id="txTipo" text="160 - Carta genérica" wrapping="false"/>
+        </HBox>
+        <ToolbarSpacer/>
+        <!-- (sin botones aquí) -->
+      </Toolbar>
+    </customHeader>
+
+    <!-- SUBHEADER (debajo): botonera -->
+    <subHeader>
+      <OverflowToolbar design="Transparent">
+        <ToolbarSpacer/>
+        <Button text="Párrafos ayuda" type="Transparent" press=".onOpenHelpParagraphs"/>
+        <Button text="Recargar" type="Transparent" press=".onLoadLocal"/>
+        <Button text="Limpiar" type="Transparent" press=".onClear"/>
+      </OverflowToolbar>
+    </subHeader>
+
+    <!-- Contenido como en la API: un VerticalLayout al que le inyectamos el RTE por JS -->
+    <content>
+      <l:VerticalLayout id="idVerticalLayout" width="100%" class="sapUiContentPadding"/>
+    </content>
+
+    <!-- Footer (opcional) -->
+    <footer>
+      <Toolbar class="sapUiSmallMarginBottom">
+        <ToolbarSpacer/>
+        <Button text="Previsualizar" press=".onPreview"/>
+        <Button text="Guardar" type="Emphasized" press=".onPreview"/>
+        <Button text="Enviar" type="Emphasized" press=".onSend"/>
+      </Toolbar>
+    </footer>
+  </Page>
+</mvc:View>

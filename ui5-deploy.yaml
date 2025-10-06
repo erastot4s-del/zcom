@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "2.5"
+metadata:
+  name: canal.zedicioncomunicados
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        ignoreCertError: true # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+        target:
+          destination: CANAL_44380
+          url: https://vhcg1ds4ci.sap.cyii.corp:44300
+          client: "100"
+        app:
+          name: ZYARA_EDIT_COM
+          description: Edición de Comunicados
+          package: $TMP

@@ -1,0 +1,39 @@
+/* Enter your custom styles here */
+
+.rteScope .tox-tinymce-aux {
+  height: auto !important;           /* evita sumar alto al documento */
+}
+
+.tox-tinymce-aux {
+  height: auto !important;           /* evita sumar alto al documento */
+}
+
+.boldLabel span {
+  font-weight: bold;
+}
+
+/* Quita rellenos del Page si aplicas la clase en el Page */
+.noPagePadding .sapMPageCont,
+.noPagePadding .sapMPageEnableScrolling .sapMPageCont {
+  padding: 0 !important;
+}
+
+/* El wrapper ocupa todo y centra su contenido */
+.rteWrapper {
+  align-items: stretch; /* VBox vertical, los hijos ocuparán el ancho disponible */
+}
+
+/* Caja centrada que define el ancho del RTE + toolbar */
+.rteBox {
+  width: 100%;
+  max-width: 869px;   /* AJUSTA AQUÍ el ancho objetivo del “cajón” */
+  margin: 0 auto;     /* centra horizontalmente */
+}
+
+/* (Opcional) Si tu HTML interno fuerza min-width, neutralízalo: */
+.rteBox .gridLayout { min-width: 0 !important; width: 100% !important; }
+
+
+.sapMTB.sapMTBStandard {
+    border-bottom: none!important;
+}
